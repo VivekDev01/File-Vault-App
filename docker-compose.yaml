@@ -1,0 +1,28 @@
+services:
+  backend:
+    image: django_app:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ENV=production
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: react_app:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://backend:8080
+    depends_on:
+      - backend
+
+
+# docker-compose -p file_vault up -d
+# docker-compose -p file_vault down
+
+# docker logs -f file_vault-backend-1
+# docker logs -f file_vault-frontend-1
