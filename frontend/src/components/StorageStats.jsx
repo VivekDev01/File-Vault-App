@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import styles from './page.module.css';
 
 export default function StorageStats() {
     const [stats, setStats] = useState(null);
@@ -22,7 +23,7 @@ export default function StorageStats() {
     }
 
     return (
-        <div>
+        <div className={styles.container}>
             <h2>Storage Statistics</h2>
             <ul>
                 <li>Total Files Stored: {stats.file_count}</li>

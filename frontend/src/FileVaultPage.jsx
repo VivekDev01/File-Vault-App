@@ -12,12 +12,17 @@ export default function FileVaultPage() {
 
     return (
         <div style={{ padding: '20px' }}>
-            <h1>File Vault</h1>
-            <FileUpload onUploadSuccess={handleUploadSuccess} />
+            <h1 style={{ 
+                textAlign: 'center', marginBottom: '20px', fontSize: '2.5rem'
+            }}>
+                File Vault
+            </h1>
             <hr />
-            <StorageStats />
+                <FileUpload onUploadSuccess={handleUploadSuccess} />
             <hr />
-            <FileList refreshFlag={refreshFlag} />
+                <StorageStats />
+            <hr />
+                <FileList refreshFlag={refreshFlag} />
         </div>
     );
 }

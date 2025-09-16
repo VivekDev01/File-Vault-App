@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import styles from './page.module.css';
 
 export default function FileList({ refreshFlag }) {
     const [files, setFiles] = useState([]);
@@ -40,7 +41,7 @@ export default function FileList({ refreshFlag }) {
     };
 
     return (
-        <div>
+        <div className={styles.container}>
             <h2>File List</h2>
 
             {/* Search and Filters */}

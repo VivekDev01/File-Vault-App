@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import styles from './page.module.css';
 
 export default function FileUpload({ onUploadSuccess }) {
     const [file, setFile] = useState(null);
@@ -38,10 +39,12 @@ export default function FileUpload({ onUploadSuccess }) {
     };
 
     return (
-        <div>
+        <div className={styles.container}>
             <h2>Upload File</h2>
-            <input type="file" onChange={handleFileChange} />
-            <button onClick={handleUpload}>Upload</button>
+            <div className={styles.uploadDiv}>
+                <input type="file" onChange={handleFileChange} />
+                <button onClick={handleUpload}>Upload</button>
+            </div>
             {message && <p>{message}</p>}
         </div>
     );
