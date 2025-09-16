@@ -1,14 +1,8 @@
 from django.urls import path
-from .views import FileUploadView, FileListView, StorageStatsView
+from .views import FileListView, StorageStatsView, FileUploadView
 
 urlpatterns = [
-    path('upload/', FileUploadView.as_view(), name='file-upload'),
-]
-
-urlpatterns += [
     path('list/', FileListView.as_view(), name='file-list'),
-]
-
-urlpatterns += [
     path('stats/', StorageStatsView.as_view(), name='file-stats'),
+    path('upload/', FileUploadView.as_view(), name='file-upload'),
 ]
